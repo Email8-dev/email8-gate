@@ -105,7 +105,7 @@ mod registration {
     security(),
     tags(
         (name = "email8-gate", description = "Sentin8 Email8:Gate - the mail-protocol ingress (IMAP/POP3/SMTP/DAV proxy)"),
-        (name = "admin-ui", description = "RFW telemetry admin UI"),
+        (name = "admin-ui", description = "SDUI telemetry admin UI"),
         (name = "policy", description = "Shield policy admin (shared annotated wrappers)"),
     ))]
     pub struct GateOpenApi;
@@ -139,7 +139,7 @@ fn build_shell() -> sentin8::shell::Sentin8Shell<Arc<GateState>> {
 
 /// Bootstrap the gate state: config, Valkey registry, raw listeners in
 /// the background. Returns the lib-owned GateState (story 7.6 unified
-/// the type into the lib so the RFW admin module can use it).
+/// the type into the lib so the SDUI admin module can use it).
 async fn bootstrap(core: sentin8::shell::ServiceCore) -> anyhow::Result<Arc<GateState>> {
     let config = Arc::new(config::GateConfig::from_env());
     if config.listeners.is_empty() {
@@ -167,7 +167,7 @@ async fn bootstrap(core: sentin8::shell::ServiceCore) -> anyhow::Result<Arc<Gate
         listeners = n_listeners,
         "email8:gate: raw listeners started"
     );
-    // Auth client for the RFW telemetry page (scope-gated).
+    // Auth client for the SDUI telemetry page (scope-gated).
     let auth_client = sentin8::auth::client::Client::new(sentin8::auth::client::ClientOptions {
         base_url: std::env::var("SENTIN8_AUTH_ISSUER")
             .unwrap_or_else(|_| "https://auth.ops.sys.local.sentin8.dev".to_string()),
@@ -220,7 +220,7 @@ fn gate_routes(
                 }))
             }),
         )
-        // RFW telemetry page + its data endpoints (story 7.6,
+        // SDUI telemetry page + its data endpoints (story 7.6,
         // scope-gated by email8:gate:telemetry:read).
         .route(
             "/v1/admin/ui/{page}",

@@ -7,7 +7,7 @@
 //!
 //! Output via `--print-registration` flag. The gate is
 //! infrastructure-only for DOMAIN tables (no error codes; the typed
-//! `email8:gate:telemetry:read` scope gates the RFW telemetry page,
+//! `email8:gate:telemetry:read` scope gates the SDUI telemetry page,
 //! story 7.6) - but it carries the platform-standard producer tables:
 //! the `gate.audit_journal` leaf-schema table (migration v2)
 //! that the shell's boot-8c pusher drains to Sys's audit ingest API.
@@ -242,7 +242,7 @@ pub mod spec_helpers {
     security(),
     tags(
         (name = "email8-gate", description = "Sentin8 Email8:Gate - the mail-protocol ingress (IMAP/POP3/SMTP/DAV proxy)"),
-        (name = "admin-ui", description = "RFW telemetry admin UI"),
+        (name = "admin-ui", description = "SDUI telemetry admin UI"),
         (name = "policy", description = "Shield policy admin (shared annotated wrappers)"),
     ),
 )]

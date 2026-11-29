@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Email8:Gate
 // SPDX-License-Identifier: Apache-2.0
 
-//! Email8:Gate admin - RFW telemetry page (listener/upstream/counter
+//! Email8:Gate admin - SDUI telemetry page (listener/upstream/counter
 //! view) + data endpoint. Scope-gated: `email8:gate:telemetry:read`
 //! (gate design §3.5, story 7.6).
 
@@ -12,19 +12,19 @@ use axum::{
     http::{HeaderMap, StatusCode},
     Json,
 };
-use sentin8::rfw::page::*;
-use sentin8::rfw::response::AdminUiResponse;
-use sentin8::rfw::widget::*;
+use sentin8::sdui::page::*;
+use sentin8::sdui::response::AdminUiResponse;
+use sentin8::sdui::widget::*;
 
 use crate::state::GateState;
 
-/// `GET /v1/admin/ui/gate` - RFW definition of the telemetry page.
+/// `GET /v1/admin/ui/gate` - SDUI definition of the telemetry page.
 #[utoipa::path(
     get,
     path = "/v1/admin/ui/{page}",
-    params(("page" = String, Path, description = "RFW page name (gate telemetry)")),
+    params(("page" = String, Path, description = "SDUI page name (gate telemetry)")),
     responses(
-        (status = 200, description = "RFW page definition", body = AdminUiResponse),
+        (status = 200, description = "SDUI page definition", body = AdminUiResponse),
         (status = 401, description = "Not authenticated"),
         (status = 403, description = "Missing email8:gate:telemetry:read"),
     ),
@@ -54,7 +54,7 @@ pub async fn get_admin_ui(
         ));
     }
     let def = AdminPage::new("Gate Telemetry")
-        .widget(RemoteWidget::DataTable(WidgetDataTable {
+        .widget(SduiWidget::DataTable(WidgetDataTable {
             columns: vec![
                 WidgetDataTableColumn {
                     key: "name".into(),
@@ -93,7 +93,7 @@ pub async fn get_admin_ui(
             row_link: None,
             row_actions: vec![],
         }))
-        .widget(RemoteWidget::DataTable(WidgetDataTable {
+        .widget(SduiWidget::DataTable(WidgetDataTable {
             columns: vec![
                 WidgetDataTableColumn {
                     key: "metric".into(),
@@ -123,7 +123,7 @@ pub async fn get_admin_ui(
 }
 
 /// `POST /v1/admin/gate` - page data: counters + listener table split by
-/// the sub-endpoint path the RFW widgets post to.
+/// the sub-endpoint path the SDUI widgets post to.
 #[utoipa::path(
     post,
     path = "/v1/admin/{page}",
@@ -153,7 +153,7 @@ pub async fn admin_data(
     if page != "gate" {
         return Err((StatusCode::NOT_FOUND, format!("Unknown admin page: {page}")));
     }
-    // RFW data endpoints are keyed by page path; the page's widgets post
+    // SDUI data endpoints are keyed by page path; the page's widgets post
     // /v1/admin/gate/listeners and /v1/admin/gate/counters.
     if let Some(rest) = page_tail(&page) {
         return match rest {

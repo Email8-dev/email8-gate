@@ -148,7 +148,7 @@ status}`) and each upstream's published raw-listener map.
 |---|---|---|---|
 | GET | `/v1/health` | none | liveness with build id/hash (captain probe fills the fleet VERSION) |
 | GET | `/v1/gate/telemetry` | unauthenticated counters snapshot | ops probing |
-| GET | `/v1/admin/ui/gate` | RFW UI definition (page `gate`, icon 0xe30a) | listener table + counter DataTables |
+| GET | `/v1/admin/ui/gate` | SDUI UI definition (page `gate`, icon 0xe30a) | listener table + counter DataTables |
 | POST | `/v1/admin/gate` | bearer + Shield `email8:gate:telemetry:read` | admin data endpoint (`/listeners`, `/counters`) |
 | * | `/v1/admin/policy-sets…`, `/relations…`, `/attributes…` | platform policy admin | shared Shield admin surface |
 

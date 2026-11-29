@@ -85,7 +85,7 @@ Email8:Gate is the **front door for the mail Internet**: it delivers:
 | Capability | Business rule |
 |---|---|
 | Telemetry snapshot | `GET /v1/gate/telemetry` exposes counters for probing |
-| Admin page | The `gate` RFW page lists live listeners (name/port/upstream) and counters, gated on `email8:gate:telemetry:read` |
+| Admin page | The `gate` SDUI page lists live listeners (name/port/upstream) and counters, gated on `email8:gate:telemetry:read` |
 
 ## 4. Business Events (Outbound)
 
