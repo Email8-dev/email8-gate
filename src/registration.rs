@@ -131,6 +131,7 @@ pub fn print(section: Option<String>) -> anyhow::Result<()> {
         service_type: "email8:gate",
         subdomain: "email8-gate",
         health_path: "/v1/health",
+        exposure: "internal",
         admin_scopes: ADMIN_SCOPES,
         error_codes: &[],
         consent_providers: &[],
