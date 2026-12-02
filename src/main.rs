@@ -212,13 +212,13 @@ fn gate_routes(
             }),
         )
         // Lightweight unauthenticated telemetry snapshot (ops probing).
+        // The response IS the counters map: the OpenAPI contract declares
+        // `GateTelemetry` as `#[serde(transparent)]`, so wrapping it in a
+        // `{"counters": ...}` envelope published a shape that contradicts
+        // the schema (and hid `connections_total` from the top level).
         .route(
             "/v1/gate/telemetry",
-            get(|| async {
-                axum::Json(serde_json::json!({
-                    "counters": counters::snapshot(),
-                }))
-            }),
+            get(|| async { axum::Json(counters::snapshot()) }),
         )
         // SDUI telemetry page + its data endpoints (story 7.6,
         // scope-gated by email8:gate:telemetry:read).
